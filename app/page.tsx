@@ -57,6 +57,9 @@ const scripts = [
   ['Tab #1', 'Universal · 32m ago', 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=160&h=100&fit=crop'],
 ]
 
+
+function ReferenceFrame({ src, label }: { src: string; label: string }) { return <div className="reference-frame"><img src={src} alt={label} /><span className="sr-only">{label}</span></div> }
+
 const changelog = [
   ['v2.7.10', 'Updated for version-9ac8595712b447a7', 'Oct 21'],
   ['v2.7.9', 'Fixed a version issue on inject', 'Oct 16'],
