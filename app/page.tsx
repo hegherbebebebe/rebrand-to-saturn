@@ -15,6 +15,7 @@ import {
   Copy,
   ExternalLink,
   Eye,
+  Eraser,
   FileCode2,
   Folder,
   FolderPlus,
