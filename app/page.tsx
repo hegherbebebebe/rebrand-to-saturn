@@ -69,7 +69,7 @@ const changelog = [
   ['v2.7.6', 'Luau 0.741 → 0.742 · Added support for RBXTransport (fixed raknet)', 'Oct 11'],
 ]
 
-function Logo() { return <div className="brand"><span className="brand-mark">≋</span><b>Saturn</b></div> }
+function Logo() { return <div className="brand"><span className="brand-mark" aria-hidden="true">≋</span><b>Real</b></div> }
 function Topbar({ area, setArea }: { area: Area; setArea: (a: Area) => void }) {
   return <header className="topbar"><Logo /><nav className="topnav">
     <button className={area === 'home' ? 'active' : ''} onClick={() => setArea('home')} aria-label="Home"><Home size={17}/></button>
