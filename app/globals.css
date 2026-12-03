@@ -40,3 +40,28 @@ button:hover{filter:none;background:#202121}button:active{transform:scale(.985)}
 :root[data-theme="blue"] .card,:root[data-theme="purple"] .card,:root[data-theme="red"] .card,:root[data-theme="orange"] .card,:root[data-theme="green"] .card,:root[data-theme="teal"] .card,:root[data-theme="cyan"] .card,:root[data-theme="pink"] .card,:root[data-theme="sakura"] .card,:root[data-theme="yellow"] .card,:root[data-theme="indigo"] .card,:root[data-theme="light"] .card{background:var(--panel);border-color:var(--line)}
 :root[data-theme="light"] .sidebar,:root[data-theme="light"] .settings-sidebar,:root[data-theme="light"] .hub-sidebar,:root[data-theme="light"] .topbar{background:#f7f8f9;border-color:var(--line)}
 @keyframes notice-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes inject-pulse{to{opacity:.35;transform:rotate(20deg)}}
+
+/* Compact editor controls with a soft hover and keyboard-focus glow. */
+.toolbar{gap:4px;padding:0 10px}
+.toolbar>button,.toolbar>.toolbar-button{min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:550;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,color .16s ease,transform .16s ease}
+.toolbar>button:hover,.toolbar>.toolbar-button:hover{background:var(--panel2);border-color:var(--line);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent,#55d6a0) 18%,transparent),0 0 14px color-mix(in srgb,var(--accent,#55d6a0) 12%,transparent);color:var(--text)}
+.toolbar>button:focus-visible,.toolbar>.toolbar-button:focus-within{outline:2px solid var(--accent,#55d6a0);outline-offset:2px;background:var(--panel2);border-color:var(--accent,#55d6a0);box-shadow:0 0 14px color-mix(in srgb,var(--accent,#55d6a0) 22%,transparent)}
+.toolbar>button:active,.toolbar>.toolbar-button:active{transform:scale(.97)}
+.toolbar>.inject{padding-inline:13px;color:var(--accent,#d2d3d3)}
+.swatch-13{background:linear-gradient(90deg,#000 0 33%,#0b0b0b 33% 66%,#74e6b1 66%)}
+.theme-custom{position:relative;display:flex;align-items:center;gap:8px}
+.theme-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.custom-color-swatch{width:20px;height:20px;border:1px solid #ffffff38;border-radius:50%}
+:root{--accent:#55d6a0}
+:root[data-theme="oled"]{--bg:#000;--panel:#050505;--panel2:#0b0b0b;--line:#1c1c1c;--text:#f1f1f1;--muted:#929292;--accent:#74e6b1}
+:root[data-theme="custom"]{--bg:#0d0e0e;--panel:#121313;--panel2:#1b1c1c;--line:#242525;--text:#e8e8e8;--muted:#8a8b8d}
+html:root[data-theme="oled"],:root[data-theme="oled"] body{background:#000}
+:root[data-theme="oled"] .app-shell{background:#000;border-color:#191919}
+:root[data-theme="oled"] .topbar,:root[data-theme="oled"] .sidebar,:root[data-theme="oled"] .settings-sidebar,:root[data-theme="oled"] .hub-sidebar,:root[data-theme="oled"] .explorer,:root[data-theme="oled"] .code-area,:root[data-theme="oled"] .editor-tabs,:root[data-theme="oled"] .toolbar,:root[data-theme="oled"] .output{background:#000}
+:root[data-theme="oled"] .card,:root[data-theme="oled"] .profile,:root[data-theme="oled"] .search,:root[data-theme="oled"] .side-links button.selected,:root[data-theme="oled"] .settings-sidebar>button.selected,:root[data-theme="oled"] .hub-sidebar>button.selected{background:var(--panel);border-color:var(--line)}
+:root[data-theme="custom"] .app-shell{background:var(--bg);color:var(--text)}
+:root[data-theme="custom"] .topbar,:root[data-theme="custom"] .sidebar,:root[data-theme="custom"] .settings-sidebar,:root[data-theme="custom"] .hub-sidebar,:root[data-theme="custom"] .explorer,:root[data-theme="custom"] .code-area,:root[data-theme="custom"] .editor-tabs,:root[data-theme="custom"] .toolbar,:root[data-theme="custom"] .output{background:var(--bg);border-color:var(--line)}
+:root[data-theme="custom"] .card,:root[data-theme="custom"] .profile,:root[data-theme="custom"] .search,:root[data-theme="custom"] .side-links button.selected,:root[data-theme="custom"] .settings-sidebar>button.selected,:root[data-theme="custom"] .hub-sidebar>button.selected{background:var(--panel);border-color:var(--line)}
+:root[data-theme="custom"] .topnav button.active,:root[data-theme="custom"] .toolbar .inject{color:var(--accent)}
+:root[data-theme="custom"] .topnav button.active{border-color:var(--accent)}
+:root[data-theme="custom"] button:focus-visible,:root[data-theme="custom"] input:focus-visible{outline-color:var(--accent)}
