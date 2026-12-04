@@ -92,3 +92,8 @@ html:root[data-theme="oled"],:root[data-theme="oled"] body{background:#000}
 :root[data-theme="yellow"]{--accent:#dfc65b}
 :root[data-theme="indigo"]{--accent:#8799ef}
 :root[data-theme="light"]{--accent:#356eb5}
+.output-status{margin-left:auto;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:11px;line-height:1.2}
+.editor-info{padding:16px 20px;color:var(--muted);font-size:13px;line-height:1.55}
+.editor-info p+p{margin-top:6px}
+.editor-info p:first-child{color:var(--text)}
+.output-tabs .output-title{margin:0 auto 0 0;color:var(--text);font-weight:600}
