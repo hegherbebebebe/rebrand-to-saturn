@@ -13,10 +13,9 @@ type Props = {
   value: string
   onChange: (value: string) => void
   onSave: () => void
-  onRunPreview: () => void
 }
 
-export default function ScriptCodeEditor({ value, onChange, onSave, onRunPreview }: Props) {
+export default function ScriptCodeEditor({ value, onChange, onSave }: Props) {
   const [monaco, setMonaco] = useState<Monaco | null>(null)
   const [themeName, setThemeName] = useState('saturn-app-theme')
 
@@ -36,7 +35,14 @@ export default function ScriptCodeEditor({ value, onChange, onSave, onRunPreview
       monaco.editor.defineTheme('saturn-app-theme', {
         base: isLight ? 'vs' : 'vs-dark',
         inherit: true,
-        rules: [],
+        rules: [
+          { token: 'comment', foreground: muted.replace('#', ''), fontStyle: 'italic' },
+          { token: 'string', foreground: foreground.replace('#', '') },
+          { token: 'keyword', foreground: accent.replace('#', ''), fontStyle: 'bold' },
+          { token: 'number', foreground: accent.replace('#', '') },
+          { token: 'operator', foreground: foreground.replace('#', '') },
+          { token: 'delimiter', foreground: foreground.replace('#', '') },
+        ],
         colors: {
           'editor.background': background,
           'editor.foreground': foreground,
@@ -70,17 +76,31 @@ export default function ScriptCodeEditor({ value, onChange, onSave, onRunPreview
 
   const handleMount: OnMount = (editor, api) => {
     setMonaco(api)
+    if (!api.languages.getLanguages().some((language: { id: string }) => language.id === 'lua')) {
+      api.languages.register({ id: 'lua', extensions: ['.lua', '.luau'] })
+    }
+    api.languages.setMonarchTokensProvider('lua', {
+        tokenizer: {
+          root: [
+            [/--\[\[/, 'comment', '@comment'],
+            [/--.*$/, 'comment'],
+            [/("([^"\\]|\\.)*")/, 'string'],
+            [/('([^'\\]|\\.)*')/, 'string'],
+            [/\b(?:and|break|do|else|elseif|end|false|for|function|if|in|local|nil|not|or|repeat|return|then|true|until|while)\b/, 'keyword'],
+            [/\b\d+(?:\.\d+)?\b/, 'number'],
+            [/[{}()\[\]]/, '@brackets'],
+            [/[=+\-*\/%^#<>~]+/, 'operator'],
+            [/[;,.:]/, 'delimiter'],
+            [/[a-zA-Z_]\w*/, 'identifier'],
+          ],
+          comment: [[/\]\]/, 'comment', '@pop'], [/./, 'comment']],
+        },
+      })
     editor.addAction({
       id: 'saturn-save-file',
       label: 'Save file',
       keybindings: [api.KeyMod.CtrlCmd | api.KeyCode.KeyS],
       run: onSave,
-    })
-    editor.addAction({
-      id: 'saturn-safe-preview',
-      label: 'Run preview (no client execution)',
-      keybindings: [api.KeyMod.CtrlCmd | api.KeyCode.Enter],
-      run: onRunPreview,
     })
   }
 
@@ -105,8 +125,13 @@ export default function ScriptCodeEditor({ value, onChange, onSave, onRunPreview
         smoothScrolling: true,
         cursorSmoothCaretAnimation: 'on',
         bracketPairColorization: { enabled: true },
-        suggestOnTriggerCharacters: true,
-        quickSuggestions: true,
+        suggestOnTriggerCharacters: false,
+        quickSuggestions: false,
+        wordBasedSuggestions: 'off',
+        parameterHints: { enabled: false },
+        inlineSuggest: { enabled: false },
+        snippetSuggestions: 'none',
+        suggest: { showKeywords: false, showWords: false, showSnippets: false },
         padding: { top: 18, bottom: 18 },
         renderLineHighlight: 'line',
         guides: { indentation: true, bracketPairs: true },
